@@ -1,0 +1,83 @@
+{
+  "manifest_version": 1,
+  "id": "sframe.clips",
+  "name": "SFrame Clips",
+  "description": "Text, Stickers, Filters, Effects, and Transitions for SFrame.",
+  "version": "1.0.0",
+  "kind": "clip_pack",
+  "api_version": 1,
+  "repository": "https://github.com/2noScript/sframe-plugin-clips",
+  "license": "LicenseRef-SFrame",
+  "author": {
+    "name": "2noScript",
+    "github": "2noScript",
+    "avatar_url": "https://github.com/2noScript.png"
+  },
+  "clips": [
+    {
+      "id": "default",
+      "kind": "text",
+      "entry": "clips/text/default/index.html"
+    },
+    {
+      "id": "orbit_star",
+      "kind": "sticker",
+      "entry": "clips/sticker/orbit-star/index.html"
+    },
+    {
+      "id": "signal_heart",
+      "kind": "sticker",
+      "entry": "clips/sticker/signal-heart/index.html"
+    },
+    {
+      "id": "loop_arrow",
+      "kind": "sticker",
+      "entry": "clips/sticker/loop-arrow/index.html"
+    },
+    {
+      "id": "monochrome",
+      "kind": "filter",
+      "entry": "clips/filter/monochrome/index.html"
+    },
+    {
+      "id": "sepia",
+      "kind": "filter",
+      "entry": "clips/filter/sepia/index.html"
+    },
+    {
+      "id": "warm",
+      "kind": "filter",
+      "entry": "clips/filter/warm/index.html"
+    },
+    {
+      "id": "cool",
+      "kind": "filter",
+      "entry": "clips/filter/cool/index.html"
+    },
+    {
+      "id": "vivid",
+      "kind": "filter",
+      "entry": "clips/filter/vivid/index.html"
+    },
+    {
+      "id": "fade",
+      "kind": "filter",
+      "entry": "clips/filter/fade/index.html"
+    },
+    {
+      "id": "rgb_pulse",
+      "kind": "effect",
+      "entry": "clips/effect/rgb-pulse/index.html"
+    },
+    {
+      "id": "bloom_pulse",
+      "kind": "effect",
+      "entry": "clips/effect/bloom-pulse/index.html"
+    },
+    {
+      "id": "crossfade",
+      "kind": "transition",
+      "entry": "clips/transition/crossfade/index.html"
+    }
+  ]
+}

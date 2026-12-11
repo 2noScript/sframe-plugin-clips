@@ -1,0 +1,6 @@
+:host {
+  display: none !important;
+  --pulse-period-ms: 1000;
+  --pulse-max-distance-px: 12;
+  --pulse-angle-deg: 0;
+}

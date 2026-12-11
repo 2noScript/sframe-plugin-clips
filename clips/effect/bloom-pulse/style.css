@@ -1,0 +1,4 @@
+/* The effect is applied to the layer group selected by the runtime. */
+:host {
+  display: none !important;
+}

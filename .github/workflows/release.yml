@@ -1,0 +1,96 @@
+name: Release plugin
+
+on:
+  push:
+    branches: [main]
+    paths: [plugin.json]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Publish plugin version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          version=$(jq -er '.version | strings' plugin.json)
+          id=$(jq -er '.id | strings' plugin.json)
+          name=$(jq -er '.name | strings' plugin.json)
+          kind=$(jq -er '.kind | strings' plugin.json)
+          tag="v$version"
+          tag_ref="refs/tags/$tag"
+          number='(0|[1-9][0-9]*)'
+          identifier="($number|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+          segment='[a-z0-9]([a-z0-9-]*[a-z0-9])?'
+          [[ "$version" =~ ^$number\.$number\.$number(-$identifier(\.$identifier)*)?$ ]]
+          [[ "$id" =~ ^$segment(\.$segment)+$ ]]
+          [[ "$(jq -er '.repository' plugin.json)" == "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" ]]
+          [[ "$(jq -er '.manifest_version == 1 and .api_version == 1' plugin.json)" == true ]]
+
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" == "$tag" ]] || { echo "Tag must match plugin.json ($tag)" >&2; exit 1; }
+          elif [[ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$BEFORE_SHA^{commit}"
+            if git cat-file -e "$BEFORE_SHA:plugin.json" 2>/dev/null; then
+              previous=$(git show "$BEFORE_SHA:plugin.json" | jq -er '.version | strings')
+              if [[ "$previous" == "$version" ]]; then
+                echo "Plugin version unchanged ($version)"
+                exit 0
+              fi
+            fi
+          fi
+
+          release_command=(gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$name $version")
+          if [[ "$version" == *-* ]]; then
+            release_command+=(--prerelease)
+          fi
+
+          case "$kind" in
+            clip_pack)
+              entries=$(jq -er '.clips | select(length > 0) | .[].entry' plugin.json)
+              while IFS= read -r entry; do
+                [[ "$entry" == clips/*/index.html && "$entry" != *"/../"* && "$entry" != *"/./"* ]]
+                for file in "$entry" "${entry%/*}/style.css" "${entry%/*}/animation.js"; do
+                  [[ "$(git cat-file -t "$GITHUB_SHA:$file")" == blob ]]
+                done
+              done <<< "$entries"
+              git ls-tree -r "$GITHUB_SHA" -- plugin.json clips | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+              asset="$RUNNER_TEMP/$id-$version.zip"
+              git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json clips
+              unzip -tq "$asset"
+              release_command+=("$asset")
+              notes="SFrame clip pack. The attached ZIP can be used on every supported desktop platform."
+              ;;
+            tts_provider)
+              [[ "$(jq -er '.runtime.kind' plugin.json)" == linked ]] || {
+                echo 'A downloadable TTS worker requires a package containing all supported targets.' >&2
+                exit 1
+              }
+              notes="Provider manifest for the adapter linked into SFrame. The runtime ships with the host app."
+              ;;
+            *)
+              echo "Unsupported plugin kind: $kind" >&2
+              exit 1
+              ;;
+          esac
+
+          if git show-ref --verify --quiet "$tag_ref"; then
+            [[ "$(git rev-parse "$tag_ref^{commit}")" == "$GITHUB_SHA" ]] || {
+              echo "Tag $tag already points to a different commit. Increase the version in plugin.json." >&2
+              exit 1
+            }
+          else
+            git push origin "$GITHUB_SHA:$tag_ref"
+          fi
+
+          "${release_command[@]}" --notes "$notes"

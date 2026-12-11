@@ -1,0 +1,4 @@
+/* The Filter paints onto the layer group selected by the runtime. */
+:host {
+  display: none !important;
+}

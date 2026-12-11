@@ -1,0 +1,24 @@
+.clip-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding-inline: 5%;
+  line-height: 1.2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-clip-text-box] {
+  justify-self: center;
+}
+
+[data-clip-text-box="auto"] {
+  width: max-content;
+  max-width: 100%;
+}
+
+[data-clip-text-box="fixed"] {
+  width: var(--box-width);
+}
