@@ -64,6 +64,10 @@ jobs:
                   [[ "$(git cat-file -t "$GITHUB_SHA:$file")" == blob ]]
                 done
               done <<< "$entries"
+              while IFS= read -r image; do
+                [[ "$image" == clips/* && "$image" != *"/../"* && "$image" != *"/./"* ]]
+                [[ "$(git cat-file -t "$GITHUB_SHA:$image")" == blob ]]
+              done < <(jq -r '.clips[].preview_images[]?' plugin.json)
               git ls-tree -r "$GITHUB_SHA" -- plugin.json clips | awk '$1 !~ /^100(644|755)$/ {exit 1}'
               asset="$RUNNER_TEMP/$id-$version.zip"
               git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json clips

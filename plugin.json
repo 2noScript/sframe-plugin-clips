@@ -3,7 +3,7 @@
   "id": "sframe.clips",
   "name": "SFrame Clips",
   "description": "Text, Stickers, Filters, Effects, and Transitions for SFrame.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "clip_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-clips",
@@ -37,47 +37,75 @@
     {
       "id": "monochrome",
       "kind": "filter",
-      "entry": "clips/filter/monochrome/index.html"
+      "entry": "clips/filter/monochrome/index.html",
+      "preview_images": [
+        "clips/filter/monochrome/preview.webp"
+      ]
     },
     {
       "id": "sepia",
       "kind": "filter",
-      "entry": "clips/filter/sepia/index.html"
+      "entry": "clips/filter/sepia/index.html",
+      "preview_images": [
+        "clips/filter/sepia/preview.webp"
+      ]
     },
     {
       "id": "warm",
       "kind": "filter",
-      "entry": "clips/filter/warm/index.html"
+      "entry": "clips/filter/warm/index.html",
+      "preview_images": [
+        "clips/filter/warm/preview.webp"
+      ]
     },
     {
       "id": "cool",
       "kind": "filter",
-      "entry": "clips/filter/cool/index.html"
+      "entry": "clips/filter/cool/index.html",
+      "preview_images": [
+        "clips/filter/cool/preview.webp"
+      ]
     },
     {
       "id": "vivid",
       "kind": "filter",
-      "entry": "clips/filter/vivid/index.html"
+      "entry": "clips/filter/vivid/index.html",
+      "preview_images": [
+        "clips/filter/vivid/preview.webp"
+      ]
     },
     {
       "id": "fade",
       "kind": "filter",
-      "entry": "clips/filter/fade/index.html"
+      "entry": "clips/filter/fade/index.html",
+      "preview_images": [
+        "clips/filter/fade/preview.webp"
+      ]
     },
     {
       "id": "rgb_pulse",
       "kind": "effect",
-      "entry": "clips/effect/rgb-pulse/index.html"
+      "entry": "clips/effect/rgb-pulse/index.html",
+      "preview_images": [
+        "clips/effect/rgb-pulse/preview.webp"
+      ]
     },
     {
       "id": "bloom_pulse",
       "kind": "effect",
-      "entry": "clips/effect/bloom-pulse/index.html"
+      "entry": "clips/effect/bloom-pulse/index.html",
+      "preview_images": [
+        "clips/effect/bloom-pulse/preview.webp"
+      ]
     },
     {
       "id": "crossfade",
       "kind": "transition",
-      "entry": "clips/transition/crossfade/index.html"
+      "entry": "clips/transition/crossfade/index.html",
+      "preview_images": [
+        "clips/transition/crossfade/preview-from.webp",
+        "clips/transition/crossfade/preview-to.webp"
+      ]
     }
   ]
 }
