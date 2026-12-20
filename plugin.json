@@ -3,7 +3,7 @@
   "id": "sframe.clips",
   "name": "SFrame Clips",
   "description": "Text, Stickers, Filters, Effects, and Transitions for SFrame.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "kind": "clip_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-clips",

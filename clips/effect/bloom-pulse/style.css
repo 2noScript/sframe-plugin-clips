@@ -1,4 +1,4 @@
 /* The effect is applied to the layer group selected by the runtime. */
-:host {
+[data-clip-api="1"] {
   display: none !important;
 }

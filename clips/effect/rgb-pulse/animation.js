@@ -12,8 +12,8 @@ function renderRgbSplit(distance, angle, input, result) {
   return { markup, padding: distance };
 }
 
-export function mount(root, { ticksPerSecond }) {
-  const style = getComputedStyle(root.host);
+function createScene(root, { ticksPerSecond }) {
+  const style = getComputedStyle(root);
   const periodTicks = Number.parseFloat(style.getPropertyValue("--pulse-period-ms")) * ticksPerSecond / 1000;
   const maxDistance = Number.parseFloat(style.getPropertyValue("--pulse-max-distance-px"));
   const angle = Number.parseFloat(style.getPropertyValue("--pulse-angle-deg"));
@@ -34,3 +34,9 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "effect",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

@@ -1,4 +1,4 @@
-export function mount(root, { ticksPerSecond }) {
+function createScene(root, { ticksPerSecond }) {
   const artwork = root.querySelector(".sticker-artwork");
   return {
     renderFrame({ timeTicks }) {
@@ -7,3 +7,9 @@ export function mount(root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "sticker",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

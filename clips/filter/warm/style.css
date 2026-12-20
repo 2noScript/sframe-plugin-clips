@@ -1,5 +1,5 @@
 /* Private coefficients for this preset. */
-:host {
+[data-clip-api="1"] {
   display: none !important;
   --warm-sepia: 0.35;
   --warm-saturation-gain: 0.25;

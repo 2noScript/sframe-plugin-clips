@@ -6,8 +6,8 @@ const warmSepia = [
   [0.272, 0.534, 0.131],
 ];
 
-export function mount(root) {
-  const style = getComputedStyle(root.host);
+function createScene(root) {
+  const style = getComputedStyle(root);
   const sepia = Number.parseFloat(style.getPropertyValue("--warm-sepia"));
   const saturationGain = Number.parseFloat(style.getPropertyValue("--warm-saturation-gain"));
   if (!(sepia >= 0 && sepia <= 1) || !Number.isFinite(saturationGain) || saturationGain < -1) {
@@ -31,3 +31,9 @@ export function mount(root) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "filter",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

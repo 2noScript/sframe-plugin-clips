@@ -1,4 +1,4 @@
-:host {
+[data-clip-api="1"] {
   display: none !important;
   --pulse-period-ms: 1000;
   --pulse-max-distance-px: 12;

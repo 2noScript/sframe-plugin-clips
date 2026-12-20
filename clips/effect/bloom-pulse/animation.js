@@ -2,7 +2,7 @@ const radius = 12;
 const threshold = 0.65;
 const peakGlow = 0.75;
 
-export function mount(_root, { ticksPerSecond }) {
+function createScene(_root, { ticksPerSecond }) {
   const periodTicks = 1.6 * ticksPerSecond;
   return {
     renderFrame({ timeTicks }) {
@@ -24,3 +24,9 @@ export function mount(_root, { ticksPerSecond }) {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "effect",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

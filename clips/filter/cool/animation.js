@@ -1,6 +1,6 @@
 import { colorMatrix, linearColor } from "./color-svg.js";
 
-export function mount() {
+function createScene() {
   return {
     renderFrame({ params: { intensity } }) {
       if (intensity === 0) return undefined;
@@ -21,3 +21,9 @@ export function mount() {
     },
   };
 }
+
+export default SFrame.defineClip({
+  type: "filter",
+  mount: createScene,
+  renderFrame({ state, ...frame }) { return state.renderFrame(frame); },
+});

@@ -1,3 +1,1 @@
-export function mount() {
-  return { renderFrame() {} };
-}
+export default SFrame.defineClip({ type: "sticker", mount() {}, renderFrame() {} });
