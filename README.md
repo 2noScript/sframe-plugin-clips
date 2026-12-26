@@ -4,7 +4,11 @@ Text, stickers, filters, effects and transitions for the SFrame timeline.
 
 ## Install
 
-In **Settings → Plugins**, add [this repository](https://github.com/Script-Frame/sframe-plugin-clips) and select **Download**.
+```text
+https://github.com/Script-Frame/sframe-plugin-clips
+```
+
+Paste this URL into **Settings → Plugins → Add plugin**, then select **Download**.
 
 ## Usage
 
