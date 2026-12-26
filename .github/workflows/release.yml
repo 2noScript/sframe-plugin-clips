@@ -35,7 +35,7 @@ jobs:
           [[ "$version" =~ ^$number\.$number\.$number(-$identifier(\.$identifier)*)?$ ]]
           [[ "$id" =~ ^$segment(\.$segment)+$ ]]
           [[ "$(jq -er '.repository' plugin.json)" == "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" ]]
-          [[ "$(jq -er '.manifest_version == 1 and .api_version == 1' plugin.json)" == true ]]
+          [[ "$(jq -er '.manifest_version == 2 and .api_version == 1' plugin.json)" == true ]]
 
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             [[ "$GITHUB_REF_NAME" == "$tag" ]] || { echo "Tag must match plugin.json ($tag)" >&2; exit 1; }
@@ -57,30 +57,26 @@ jobs:
 
           case "$kind" in
             clip_pack)
-              entries=$(jq -er '.clips | select(length > 0) | .[].entry' plugin.json)
+              test -s LICENSE
+              entries=$(jq -er '.items | select(length > 0) | .[].entry' plugin.json)
               while IFS= read -r entry; do
-                [[ "$entry" == clips/*/index.html && "$entry" != *"/../"* && "$entry" != *"/./"* ]]
+                [[ "$entry" == plugins/*/index.html && "$entry" != *"/../"* && "$entry" != *"/./"* ]]
                 for file in "$entry" "${entry%/*}/style.css" "${entry%/*}/animation.js"; do
                   [[ "$(git cat-file -t "$GITHUB_SHA:$file")" == blob ]]
                 done
               done <<< "$entries"
+              images=$(jq -r '.items[] | select(has("preview")) | (.entry | sub("index.html$"; "")) as $base | .preview[] | $base + .' plugin.json)
               while IFS= read -r image; do
-                [[ "$image" == clips/* && "$image" != *"/../"* && "$image" != *"/./"* ]]
+                [[ -n "$image" ]] || continue
+                [[ "$image" == plugins/* && "$image" != *"/../"* && "$image" != *"/./"* ]]
                 [[ "$(git cat-file -t "$GITHUB_SHA:$image")" == blob ]]
-              done < <(jq -r '.clips[].preview_images[]?' plugin.json)
-              git ls-tree -r "$GITHUB_SHA" -- plugin.json clips | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+              done <<< "$images"
+              git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE plugins | awk '$1 !~ /^100(644|755)$/ {exit 1}'
               asset="$RUNNER_TEMP/$id-$version.zip"
-              git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json clips
+              git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE plugins
               unzip -tq "$asset"
               release_command+=("$asset")
               notes="SFrame clip pack. The attached ZIP can be used on every supported desktop platform."
-              ;;
-            tts_provider)
-              [[ "$(jq -er '.runtime.kind' plugin.json)" == linked ]] || {
-                echo 'A downloadable TTS worker requires a package containing all supported targets.' >&2
-                exit 1
-              }
-              notes="Provider manifest for the adapter linked into SFrame. The runtime ships with the host app."
               ;;
             *)
               echo "Unsupported plugin kind: $kind" >&2

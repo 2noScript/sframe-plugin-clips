@@ -1,5 +1,7 @@
 # SFrame Clips
 
+Use SFrame manifest v2 (`manifest_version: 2`). Declare each item in `plugin.json` with `id`, `kind` and `entry`. Text and Sticker render themselves. Filter, Effect and Transition accept an optional `preview` object. The ZIP contains only `plugin.json`, `LICENSE` and `plugins/`.
+
 This release targets [SFrame Clip API 1](https://github.com/2noScript/sframe-sdk/releases/tag/v0.1.0-dev.0). Use an SFrame build that recognizes the new `data-sframe-sdk` marker. Earlier builds should stay on pack 2.0.0. Each clip uses a complete HTML document, style.css and an animation.js module with a default SFrame.defineClip export. Run `sframe validate-clip <directory> --json` before testing the rendered result.
 
 Source of the SFrame clip pack. The manifest lists each preset and its entry file. Every preset contains `index.html`, `style.css`, and `animation.js`. A Text preset marks one editable element with `data-clip-text-field="content"`. SFrame fills it and applies the shared Text parameters. The stylesheet and animation module own the preset layout, decoration, and motion. Optional `text.defaults.json` supplies partial formatting defaults.
@@ -12,9 +14,9 @@ Source of the SFrame clip pack. The manifest lists each preset and its entry fil
 | Effect | RGB Pulse, Bloom Pulse |
 | Transition | Crossfade |
 
-Filter and Effect presets each declare one Library preview image in `preview_images`. Crossfade declares the two scenes in from/to order. Authors can reuse a file across several presets or omit the field for an icon-only card. The files are stored next to the presets under `clips/`. The supplied preview set contains ten original WebP images generated for this pack.
+Filter and Effect use `preview.source`. Transitions use the pair `preview.from` and `preview.to`. Paths are relative to the directory containing the preset entry. Omit `preview` for an icon-only card.
 
-Version 2.0.1 requires Clip API 1. To publish a new version, update `version` in `plugin.json` and push the commit to `main`. GitHub Actions creates the matching tag and attaches one `sframe.clips-<version>.zip` to the release.
+Version 2.0.3 includes LICENSE in the release ZIP and requires Clip API 1. To publish a new version, update `version` in `plugin.json` and push the commit to `main`. GitHub Actions creates the matching tag and attaches one `sframe.clips-<version>.zip` to the release.
 
 
 ## HTML contract
