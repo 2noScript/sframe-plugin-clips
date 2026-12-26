@@ -3,10 +3,10 @@
   "id": "sframe.clips",
   "name": "SFrame Clips",
   "description": "Text, Stickers, Filters, Effects, and Transitions for SFrame.",
-  "version": "2.0.3",
+  "version": "1.0.0",
   "kind": "clip_pack",
   "api_version": 1,
-  "repository": "https://github.com/2noScript/sframe-plugin-clips",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-clips",
   "license": "LicenseRef-SFrame",
   "author": {
     "name": "2noScript",
@@ -16,27 +16,32 @@
   "requires": [],
   "items": [
     {
-      "id": "default",
+      "id": "254",
+      "name": "Default Text",
       "kind": "text",
       "entry": "plugins/default/index.html"
     },
     {
-      "id": "orbit_star",
+      "id": "255",
+      "name": "Orbit Star",
       "kind": "sticker",
       "entry": "plugins/orbit-star/index.html"
     },
     {
-      "id": "signal_heart",
+      "id": "256",
+      "name": "Signal Heart",
       "kind": "sticker",
       "entry": "plugins/signal-heart/index.html"
     },
     {
-      "id": "loop_arrow",
+      "id": "257",
+      "name": "Loop Arrow",
       "kind": "sticker",
       "entry": "plugins/loop-arrow/index.html"
     },
     {
-      "id": "monochrome",
+      "id": "258",
+      "name": "Monochrome",
       "kind": "filter",
       "entry": "plugins/monochrome/index.html",
       "preview": {
@@ -44,7 +49,8 @@
       }
     },
     {
-      "id": "sepia",
+      "id": "259",
+      "name": "Sepia",
       "kind": "filter",
       "entry": "plugins/sepia/index.html",
       "preview": {
@@ -52,7 +58,8 @@
       }
     },
     {
-      "id": "warm",
+      "id": "260",
+      "name": "Warm",
       "kind": "filter",
       "entry": "plugins/warm/index.html",
       "preview": {
@@ -60,7 +67,8 @@
       }
     },
     {
-      "id": "cool",
+      "id": "261",
+      "name": "Cool",
       "kind": "filter",
       "entry": "plugins/cool/index.html",
       "preview": {
@@ -68,7 +76,8 @@
       }
     },
     {
-      "id": "vivid",
+      "id": "262",
+      "name": "Vivid",
       "kind": "filter",
       "entry": "plugins/vivid/index.html",
       "preview": {
@@ -76,7 +85,8 @@
       }
     },
     {
-      "id": "fade",
+      "id": "263",
+      "name": "Fade",
       "kind": "filter",
       "entry": "plugins/fade/index.html",
       "preview": {
@@ -84,7 +94,8 @@
       }
     },
     {
-      "id": "rgb_pulse",
+      "id": "264",
+      "name": "RGB Pulse",
       "kind": "effect",
       "entry": "plugins/rgb-pulse/index.html",
       "preview": {
@@ -92,7 +103,8 @@
       }
     },
     {
-      "id": "bloom_pulse",
+      "id": "265",
+      "name": "Bloom Pulse",
       "kind": "effect",
       "entry": "plugins/bloom-pulse/index.html",
       "preview": {
@@ -100,7 +112,8 @@
       }
     },
     {
-      "id": "crossfade",
+      "id": "266",
+      "name": "Crossfade",
       "kind": "transition",
       "entry": "plugins/crossfade/index.html",
       "preview": {
